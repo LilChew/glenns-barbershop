@@ -47,6 +47,7 @@ test('submitBooking books a valid slot once and rejects a double booking', () =>
   const form = { name: 'Dana', phone: '408-555-0123', service: 'haircut', date: '2026-03-10', slot: '10:00', tip: '' };
   const first = B.submitBooking(form, booked, now);
   assert.strictEqual(first.ok, true);
+  assert.ok(first.message.startsWith('Thanks Dana,'), first.message);
   assert.deepStrictEqual(booked, ['10:00']);
   const second = B.submitBooking(form, booked, now);
   assert.strictEqual(second.ok, false);
