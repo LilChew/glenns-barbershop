@@ -33,6 +33,17 @@ test('total adds the tip as a number, even when it arrives as text', () => {
   assert.strictEqual(B.total(['haircut'], ''), 30);
   assert.strictEqual(B.total(['haircut', 'beard'], '5'), 50);
   assert.strictEqual(B.total(['beard'], '2.5'), 17.5);
+  assert.strictEqual(B.total(['haircut+beard'], '5'), 45);
+  assert.strictEqual(B.total(['haircut'], undefined), 30);
+  assert.strictEqual(B.total(['haircut'], 'abc'), 30);
+});
+
+test('submitBooking returns a numeric total when the tip is typed as text', () => {
+  const now = new Date(2026, 2, 10, 9, 0);
+  const form = { name: 'Dana', phone: '408-555-0123', service: 'haircut+beard', date: '2026-03-10', slot: '11:00', tip: '5' };
+  const res = B.submitBooking(form, [], now);
+  assert.strictEqual(res.ok, true);
+  assert.strictEqual(res.total, 45);
 });
 
 test('confirmation message uses the customer name', () => {
