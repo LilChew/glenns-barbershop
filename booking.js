@@ -53,7 +53,7 @@
   }
 
   function confirmation(form) {
-    return 'Thanks ' + form.fullName + ', you are booked for ' + form.service +
+    return 'Thanks ' + String(form.name || '').trim() + ', you are booked for ' + form.service +
       ' on ' + form.date + ' at ' + form.slot + '.';
   }
 
