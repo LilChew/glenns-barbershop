@@ -25,7 +25,9 @@
 
   // Same-day bookings are allowed; past days are not. dateStr is YYYY-MM-DD.
   function isFutureDate(dateStr, now) {
-    return /^\d{4}-\d{2}-\d{2}$/.test(dateStr) && new Date(dateStr) > now;
+    // Compare as local YYYY-MM-DD strings: new Date('YYYY-MM-DD') is UTC midnight, which is
+    // always earlier than "now" on the same day, so today was being rejected.
+    return /^\d{4}-\d{2}-\d{2}$/.test(dateStr) && dateStr >= today(now);
   }
 
   // Accepts +1 408 555 0123, 408-555-0123, 4085550123 ...

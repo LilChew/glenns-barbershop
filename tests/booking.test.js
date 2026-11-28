@@ -56,3 +56,13 @@ test('the 16:00 slot is offered and accepted by validation', () => {
   const v = B.validate({ slot: '16:00' }, [], new Date(2026, 2, 10, 9, 0));
   assert.strictEqual(v.errors.slot, undefined);
 });
+
+test('today is bookable at any time of day, in any timezone', () => {
+  for (const [h, m] of [[0, 5], [9, 0], [14, 30], [23, 55]]) {
+    const now = new Date(2026, 10, 28, h, m);
+    assert.strictEqual(B.isFutureDate('2026-11-28', now), true, `at ${h}:${m}`);
+    assert.strictEqual(B.isFutureDate('2026-11-27', now), false, `at ${h}:${m}`);
+    const v = B.validate({ date: '2026-11-28', slot: '16:00' }, [], now);
+    assert.strictEqual(v.errors.date, undefined, `at ${h}:${m}`);
+  }
+});
