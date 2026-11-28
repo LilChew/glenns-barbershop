@@ -39,7 +39,10 @@
   function total(services, tip) {
     var sum = 0;
     services.forEach(function (s) { sum += PRICES[s] || 0; });
-    return Math.round((sum + (tip || 0)) * 100) / 100;
+    // The form gives the tip as text; '5' + 40 would be string concatenation ("405").
+    var t = parseFloat(tip);
+    if (isNaN(t)) t = 0;
+    return Math.round((sum + t) * 100) / 100;
   }
 
   function validate(form, booked, now) {
