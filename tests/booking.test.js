@@ -49,3 +49,10 @@ test('submitBooking books a valid slot once and rejects a double booking', () =>
   assert.strictEqual(second.ok, false);
   assert.ok(second.errors.slot);
 });
+
+test('the 16:00 slot is offered and accepted by validation', () => {
+  assert.ok(B.availableSlots([]).includes('16:00'));
+  assert.ok(!B.availableSlots([]).includes('17:00'));
+  const v = B.validate({ slot: '16:00' }, [], new Date(2026, 2, 10, 9, 0));
+  assert.strictEqual(v.errors.slot, undefined);
+});

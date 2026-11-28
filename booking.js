@@ -16,7 +16,7 @@
   // Hourly slots that are not already booked.
   function availableSlots(booked) {
     var slots = [];
-    for (var h = OPEN_HOUR; h < CLOSE_HOUR - 1; h++) {
+    for (var h = OPEN_HOUR; h < CLOSE_HOUR; h++) {
       var s = pad(h) + ':00';
       if (booked.indexOf(s) === -1) slots.push(s);
     }
