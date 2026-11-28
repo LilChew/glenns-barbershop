@@ -24,6 +24,9 @@ test('phone numbers: dashes, spaces and a leading + are fine; letters are not', 
   assert.strictEqual(B.isValidPhone('4085550123'), true);
   assert.strictEqual(B.isValidPhone('call me'), false);
   assert.strictEqual(B.isValidPhone('123'), false);
+  assert.strictEqual(B.isValidPhone('+1 408-555-0123'), true);
+  assert.strictEqual(B.isValidPhone('408-abc-0123'), false);
+  assert.strictEqual(B.isValidPhone('-408-555-0123'), false);
 });
 
 test('total adds the tip as a number, even when it arrives as text', () => {
