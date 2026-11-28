@@ -32,7 +32,7 @@
 
   // Accepts +1 408 555 0123, 408-555-0123, 4085550123 ...
   function isValidPhone(phone) {
-    return /^\+?[0-9][0-9\s]{6,14}[0-9]$/.test(String(phone || '').trim());
+    return /^\+?[0-9][0-9\s-]{6,14}[0-9]$/.test(String(phone || '').trim());
   }
 
   // services: list of keys from PRICES. tip: dollars, as typed in the form (a string).
